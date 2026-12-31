@@ -26,7 +26,7 @@ jobs:
           SRC=android/app/src/main
           mkdir -p $SRC/assets $SRC/java/com/zodiacfarm/game
           cp -r $GAME/index.html $GAME/css $GAME/js $GAME/data $SRC/assets/
-
+          cp -r $GAME/Zodiac-Farm-V1.1/. $SRC/assets/
           cat > android/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
