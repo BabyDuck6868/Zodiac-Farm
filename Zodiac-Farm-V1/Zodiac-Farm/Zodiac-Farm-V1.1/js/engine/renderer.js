@@ -24,6 +24,7 @@ function tile(a,b,furrow){
       else{var x=18+i*11,y=18+(i*7)%15;g.moveTo(x,y);g.lineTo(x+2,y-5);g.lineTo(x+4,y);}
     }
     g.stroke();
+    if(furrow)path(g,"rgba(0,0,0,0)",[48,2,92,24,48,46,4,24]);
   });
 }
 function house(wall,roof){
@@ -70,7 +71,7 @@ Renderer.init=function(){
   var a=this.art,k;
   this.cv=document.getElementById('game');this.ctx=this.cv.getContext('2d');
   a.g1=tile('#78bd4e','#5a9c3a');a.g2=tile('#83c657','#a5de74');a.yard=tile('#dcbb7a','#c29d5c');
-  a.dry=tile('#a9713f','#8a5730',1);a.wet=tile('#6e4529','#4f2f1a',1);a.star=tile('#5a5596','#cfc8ff');
+  a.dry=tile('#a9713f','#8a5730',1);a.wet=tile('#6e4529','#4f2f1a',1);a.zone=tile('#5a5596','#cfc8ff');
   a.house=house('#ffe6b0','#d65440');a.coop=house('#d9a566','#5b93ad');
   for(k in CROPS)a[k]=[0,1,2].map(function(s){return plant(CROPS[k].k,CROPS[k].color,s);});
   a.pets=ZODIAC.map(function(z,i){return pet(i);});
@@ -78,7 +79,7 @@ Renderer.init=function(){
     path(g,'#f5a623',[13,24,15,31,18,31,17,24]);dot(g,'#fffaf0',15,19,10);dot(g,'#fffaf0',23,11,7);
     path(g,'#e33',[20,5,23,0,27,5]);path(g,'#f5a623',[29,10,34,13,29,15]);dot(g,'#222',25,10,1.5);path(g,'#e6ded0',[8,17,19,17,14,25]);
   });
-  Camera.x=30;Camera.y=150;
+  Camera.x=30;Camera.y=125;
   this.resize();
   Camera.z=Math.max(.6,Math.min(1.4,window.innerWidth/720,window.innerHeight/400));
   setInterval(function(){Renderer.frame++;Renderer.request();},330);
@@ -104,7 +105,7 @@ Renderer.draw=function(){
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#2f5a3a';g.fillRect(0,0,this.cv.width,this.cv.height);
   g.setTransform(z,0,0,z,this.cv.width/2-Camera.x*z,this.cv.height/2-Camera.y*z);
   for(r=0;r<FarmMap.rows();r++)for(c=0;c<CFG.cols;c++)
-    this.put(c>5&&r<6?a.star:c<2&&r>2&&r<6?a.yard:(c+r)%2?a.g1:a.g2,c,r,0,24);
+    this.put(c>5&&r<6?a.zone:c<2&&r>2&&r<6?a.yard:(c+r)%2?a.g1:a.g2,c,r,0,24);
   for(i=0;i<S.plots.length;i++){
     var q=FarmMap.plotCell(i),p=S.plots[i];
     this.put(p&&p.wet?a.wet:a.dry,q.c,q.r,0,24);
