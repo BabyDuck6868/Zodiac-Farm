@@ -13,3 +13,4 @@ button:disabled{opacity:.4}
 #panel button.on{background:#a8e070;border-bottom-color:#4d7f2c}
 #panel h3{margin-top:10px;font-size:16px}
 #panel .row button{width:48%;margin-right:2%}
+#top{z-index:2}
